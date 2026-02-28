@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Database Service (MySQL)
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: vroom_restaurant
+      MYSQL_ROOT_PASSWORD: password # Database ka password
+    ports:
+      - "3306:3306"
+
+  # Backend Service (Node.js)
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: password
+      DB_NAME: vroom_restaurant
